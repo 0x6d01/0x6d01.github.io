@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>0x6D01 COLLECTIVE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-deep: #0f172a;      /* 普鲁士深蓝 */
+            --text-primary: #f1f5f9;  /* 柔和云白 */
+            --text-dim: #64748b;     /* 板岩灰蓝 */
+            --accent: #38bdf8;       /* 交互蓝 */
+            --nav-size: 13px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        .ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.04) 0%, rgba(15, 23, 42, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 导航响应式调优 */
+        .nav-link {
+            font-size: var(--nav-size);
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        /* 动画逻辑 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 优化后的品牌标识排版 */
+    .brand-name { 
+        font-weight: 700; /* 略微加粗，确立核心地位 */
+        letter-spacing: 0.1em; 
+        color: var(--text-primary);
+    }
+    
+    .brand-suffix { 
+        font-weight: 500; /* 提升字重，消除弱势感 */
+        color: rgba(241, 245, 249, 0.7); /* 使用柔和白而非暗灰色 */
+        letter-spacing: 0.3em; /* 增加间距提升精致度 */
+        margin-left: 0.75rem;
+        text-transform: uppercase;
+        font-size: 11px; /* 微调尺寸 */
+    }
+
+    /* 移动端特殊微调 */
+    @media (max-width: 640px) {
+        .hero-title { font-size: 2.8rem !important; line-height: 1.2; }
+        /* 移动端建议保留缩小的后缀，而不是完全隐藏，以维持品牌完整性 */
+        .brand-suffix { font-size: 9px; letter-spacing: 0.2em; } 
+    }
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <div class="ambient-glow"></div>
+
+    <nav class="fixed top-0 w-full px-6 md:px-12 py-8 md:py-12 flex justify-between items-center z-50">
+        <div class="flex items-center">
+            <span class="brand-name text-base md:text-lg">0X6D01</span>
+            <span class="brand-suffix text-[10px] uppercase">Collective</span>
+        </div>
+        <div class="hidden lg:flex gap-10">
+            <a href="#" class="nav-link">Overview</a>
+            <a href="#" class="nav-link">Solutions</a>
+            <a href="#" class="nav-link">Research</a>
+            <a href="#" class="nav-link">Innovation</a>
+            <a href="#" class="nav-link">Contact Us</a>
+        </div>
+        <div class="lg:hidden text-slate-500 text-xs tracking-widest uppercase">Menu</div>
+    </nav>
+
+    <main class="flex-grow flex items-center px-8 md:px-24 lg:px-32">
+        <div class="max-w-5xl fade-in" style="animation-delay: 0.3s">
+            <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl font-light mb-10">
+                A Perspective <br> 
+                of <span class="text-slate-500">Elements.</span>
+            </h1>
+            
+            <div class="h-[1px] w-12 bg-slate-800 mb-10"></div>
+            
+            <p class="text-slate-500 text-base md:text-xl font-light leading-relaxed max-w-xl">
+                Exploring the balance between form and function through a systematic approach. 
+                Every detail is considered as a part of the whole experience.
+            </p>
+        </div>
+    </main>
+
+    <footer class="w-full px-8 md:px-12 py-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-0 border-t border-white/[0.02]">
+        <div class="flex flex-col gap-1">
+            <span class="text-[9px] font-mono text-slate-700 tracking-[0.5em] uppercase">Status: Operational</span>
+            <span class="text-[11px] text-slate-600 font-light">© 2026 0X6D01 COLLECTIVE</span>
+        </div>
+        
+        <div class="flex flex-col items-start md:items-end gap-1">
+            <span class="text-[9px] font-mono text-slate-700 tracking-[0.4em] uppercase">Connect</span>
+            <a href="mailto:master@0x6d01.com" class="text-xs text-slate-500 hover:text-sky-400 transition-all duration-300 mono">
+                master@0x6d01.com
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
